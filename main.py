@@ -48,8 +48,8 @@ class RgJqSearchApp(ctk.CTk):
         super().__init__()
 
         # ウィンドウ基本設定
-        self.title("高速ソースコード検索ツール")
-        self.geometry("600x500")
+        self.title("ソースコード検索ツール")
+        self.geometry("600x400")
         self.resizable(False, False)
 
         # 実行可能ファイルのパス解決 (PyInstallerでexe化した場合と通常実行の両対応)
@@ -86,25 +86,29 @@ class RgJqSearchApp(ctk.CTk):
         self.keyword_textbox = ctk.CTkTextbox(self, height=80)
         self.keyword_textbox.pack(fill="x", padx=20, pady=(0, 15))
 
-        # 3. 正規表現オプション
-        self.regex_var = ctk.BooleanVar(value=False)
-        self.regex_checkbox = ctk.CTkCheckBox(self, text="正規表現", variable=self.regex_var, checkbox_width=20, checkbox_height=20)
-        self.regex_checkbox.pack(anchor="w", padx=20, pady=(0, 10))
+        # オプション設定 (全横並び配置)
+        self.option_frame = ctk.CTkFrame(self, fg_color="transparent")
+        self.option_frame.pack(fill="x", padx=20, pady=(0, 15))
 
-        # 3. 大文字・小文字区別
+        # 1. 正規表現
+        self.regex_var = ctk.BooleanVar(value=False)
+        self.regex_checkbox = ctk.CTkCheckBox(self.option_frame, text="正規表現", variable=self.regex_var, checkbox_width=20, checkbox_height=20)
+        self.regex_checkbox.pack(side="left", padx=(0, 15))
+
+        # 2. 大文字・小文字区別
         self.strict_case = ctk.BooleanVar(value=False)
-        self.strict_case_checkbox = ctk.CTkCheckBox(self, text="大文字・小文字区別", variable=self.strict_case, checkbox_width=20, checkbox_height=20)
-        self.strict_case_checkbox.pack(anchor="w", padx=20, pady=(0, 10))
+        self.strict_case_checkbox = ctk.CTkCheckBox(self.option_frame, text="大文字・小文字区別", variable=self.strict_case, checkbox_width=20, checkbox_height=20)
+        self.strict_case_checkbox.pack(side="left", padx=(0, 15))
 
         # 3. サブフォルダ
         self.recursive = ctk.BooleanVar(value=True)
-        self.recursive_checkbox = ctk.CTkCheckBox(self, text="サブフォルダ", variable=self.recursive, checkbox_width=20, checkbox_height=20)
-        self.recursive_checkbox.pack(anchor="w", padx=20, pady=(0, 10))
+        self.recursive_checkbox = ctk.CTkCheckBox(self.option_frame, text="サブフォルダ", variable=self.recursive, checkbox_width=20, checkbox_height=20)
+        self.recursive_checkbox.pack(side="left", padx=(0, 15))
 
-        # 3. js関数
+        # 4. js関数
         self.js_func = ctk.BooleanVar(value=False)
-        self.js_func_checkbox = ctk.CTkCheckBox(self, text="関数情報付与(js)", variable=self.js_func, checkbox_width=20, checkbox_height=20)
-        self.js_func_checkbox.pack(anchor="w", padx=20, pady=(0, 10))
+        self.js_func_checkbox = ctk.CTkCheckBox(self.option_frame, text="関数情報付与(js)", variable=self.js_func, checkbox_width=20, checkbox_height=20)
+        self.js_func_checkbox.pack(side="left")
 
         # 4. 検索実行ボタン
         self.search_button = ctk.CTkButton(
