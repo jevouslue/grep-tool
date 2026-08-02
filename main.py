@@ -27,6 +27,9 @@ def open_file_with_associated_app(file_path):
 
 
 def get_binary_path(binary_name):
+    if sys.platform == "win32":
+        binary_name += ".exe"
+
     """PyInstallerの一時フォルダまたは現在のディレクトリからバイナリパスを取得"""
     if hasattr(sys, '_MEIPASS'):
         # PyInstallerで1ファイル化された際の一時展開先
@@ -53,8 +56,7 @@ class RgJqSearchApp(ctk.CTk):
         self.resizable(False, False)
 
         # 実行可能ファイルのパス解決 (PyInstallerでexe化した場合と通常実行の両対応)
-        # self.rg_path = self.get_binary_path("rg.exe")
-        self.rg_path = "/opt/homebrew/bin/rg"
+        self.rg_path = get_binary_path("rg")
 
         # --- UI コンポーネントの配置 ---
 
@@ -215,7 +217,6 @@ class RgJqSearchApp(ctk.CTk):
             if not is_recursive:
                 cmd.append("--max-depth=1")  # カレントディレクトリのみ
 
-            cmd.append("class")
             cmd.append(target_dir)
 
             # キーワード群を改行で結合して1つの文字列にする
